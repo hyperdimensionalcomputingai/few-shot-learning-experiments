@@ -1,0 +1,25 @@
+[project]
+name = "few-shot-learning-experiments"
+version = "0.1.0"
+description = "Controlled few-shot learning experiments in hyperdimensional computing."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "time-series-hdc",
+]
+
+[tool.uv.workspace]
+members = ["time_series_hdc"]
+
+[tool.uv.sources]
+time-series-hdc = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["time_series_hdc/src"]

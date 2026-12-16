@@ -68,4 +68,4 @@ dmypy.json
 .idea/
 
 # Local LanceDB scratch databases (reproducible via scripts)
-data/lancedb/
+**/data/lancedb/
