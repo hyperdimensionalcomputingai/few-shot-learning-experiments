@@ -292,13 +292,13 @@ Bipolarizing the projected neural hypervectors preserves accuracy within 0.2 pp 
 
 ```bash
 # 1. Verify environment, TorchHD ops, and LanceDB float16 round-trip (1 seed, ~20s)
-uv run python scripts/time_series/01_smoke_check.py
+uv run python time_series_hdc/scripts/01_smoke_check.py
 
 # 2. Run full 10-seed sweep and save Parquet/JSON results (~3 min on CPU)
-uv run python scripts/time_series/02_run_experiment.py
+uv run python time_series_hdc/scripts/02_run_experiment.py
 
-# 3. Regenerate all four ggplot-styled figures in results/figures/
-uv run python scripts/time_series/03_plot_results.py
+# 3. Regenerate all four ggplot-styled figures in time_series_hdc/results/figures/
+uv run python time_series_hdc/scripts/03_plot_results.py
 ```
 
 Key repository artifacts:

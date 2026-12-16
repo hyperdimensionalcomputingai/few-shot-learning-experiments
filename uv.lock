@@ -10,6 +10,12 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+members = [
+    "few-shot-learning-experiments",
+    "time-series-hdc",
+]
+
 [[package]]
 name = "annotated-types"
 version = "0.8.0"
@@ -352,6 +358,29 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d3/38/af70d7ab1ae9d4da450eeec1fa3918940a5fafb9055e934af8d6eb0c2313/et_xmlfile-2.0.0.tar.gz", hash = "sha256:dab3f4764309081ce75662649be815c4c9081e88f0837825f90fd28317d4da54", size = 17234, upload-time = "2024-10-25T17:25:40.039Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c1/8b/5fe2cc11fee489817272089c4203e679c63b570a5aaeb18d852ae3cbba6a/et_xmlfile-2.0.0-py3-none-any.whl", hash = "sha256:7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa", size = 18059, upload-time = "2024-10-25T17:25:39.051Z" },
+]
+
+[[package]]
+name = "few-shot-learning-experiments"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "time-series-hdc" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "pytest" },
+    { name = "ruff" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "time-series-hdc", editable = "time_series_hdc" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "pytest", specifier = ">=8.3.0" },
+    { name = "ruff", specifier = ">=0.17.7" },
 ]
 
 [[package]]
@@ -1594,7 +1623,7 @@ wheels = [
 [[package]]
 name = "time-series-hdc"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "time_series_hdc" }
 dependencies = [
     { name = "lancedb" },
     { name = "matplotlib" },
@@ -1602,12 +1631,6 @@ dependencies = [
     { name = "pyarrow" },
     { name = "torch" },
     { name = "torch-hd" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "pytest" },
-    { name = "ruff" },
 ]
 
 [package.metadata]
@@ -1618,12 +1641,6 @@ requires-dist = [
     { name = "pyarrow", specifier = ">=26.0.1" },
     { name = "torch", specifier = ">=2.15.0" },
     { name = "torch-hd", specifier = ">=5.8.4" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8.3.0" },
-    { name = "ruff", specifier = ">=0.17.7" },
 ]
 
 [[package]]

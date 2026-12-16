@@ -1,7 +1,7 @@
 """Smallest meaningful end-to-end check: encode, LanceDB float16 round-trip, and 1-seed preview.
 
 Run with:
-    uv run python scripts/time_series/01_smoke_check.py
+    uv run python time_series_hdc/scripts/01_smoke_check.py
 """
 
 from pathlib import Path

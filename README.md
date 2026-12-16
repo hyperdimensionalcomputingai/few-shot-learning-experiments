@@ -1,25 +1,28 @@
-# time-series-hdc
+# few-shot-learning-experiments
 
-Controlled synthetic time-series experiments investigating **prior-rich few-shot learning** and **prototype refinement** in Hyperdimensional Computing (HDC).
+Controlled empirical studies investigating **prior-rich few-shot learning** and **prototype refinement** in Hyperdimensional Computing (HDC).
 
-## Stack
+Each benchmark lives in its own self-contained experiment directory (`src/`, `scripts/`, `tests/`, `results/`, and `REPORT.md`) managed via a `uv` workspace.
 
-- **PyTorch + TorchHD** (`torch.float32` computation)
-- **Polars + PyArrow + LanceDB** (explicit `pa.float16()` fixed-size list hypervector storage, cast back to `torch.float32` at read time)
-- **Matplotlib** (custom ggplot-inspired figures)
-- **uv + Ruff** (`line-length = 100`)
+## Experiments
 
-## Running the scripts
+### `time_series_hdc/`
+
+Controlled synthetic 1D sensor telemetry study comparing unstructured lookup, hand-designed temporal HDC, and frozen base-pretrained neural priors under naive additive bundling vs. OnlineHD error-driven prototype refinement.
+
+- **Stack:** PyTorch + TorchHD (`torch.float32`), Polars + PyArrow + LanceDB (`pa.float16()` at rest), Matplotlib, `uv` + Ruff (`line-length = 100`).
+- **Report:** [time_series_hdc/REPORT.md](./time_series_hdc/REPORT.md)
 
 ```bash
 # 1. Small end-to-end smoke check (encoding, LanceDB float16 round-trip, 1-seed preview)
-uv run python scripts/time_series/01_smoke_check.py
+uv run python time_series_hdc/scripts/01_smoke_check.py
 
-# 2. Full multi-seed Experiment A sweep (saves raw + summary results to results/)
-uv run python scripts/time_series/02_run_experiment.py
+# 2. Full multi-seed Experiment A sweep (saves raw + summary results to time_series_hdc/results/)
+uv run python time_series_hdc/scripts/02_run_experiment.py
 
-# 3. Generate figures from saved results (writes to results/figures/)
-uv run python scripts/time_series/03_plot_results.py
+# 3. Generate figures from saved results (writes to time_series_hdc/results/figures/)
+uv run python time_series_hdc/scripts/03_plot_results.py
+
+# Run unit tests
+uv run pytest
 ```
-
-See [REPORT.md](./REPORT.md) for the executive summary, experimental findings, and mechanistic analysis.

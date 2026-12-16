@@ -8,7 +8,7 @@ to results/figures/:
 4. 04_refinement_and_ablations.png — Error-driven refinement gain + per-class breakdown at k=50.
 
 Run with:
-    uv run python scripts/time_series/03_plot_results.py
+    uv run python time_series_hdc/scripts/03_plot_results.py
 """
 
 import json
