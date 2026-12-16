@@ -13,13 +13,13 @@ Controlled synthetic time-series experiments investigating **prior-rich few-shot
 
 ```bash
 # 1. Small end-to-end smoke check (encoding, LanceDB float16 round-trip, 1-seed preview)
-uv run python scripts/01_smoke_check.py
+uv run python scripts/time_series/01_smoke_check.py
 
 # 2. Full multi-seed Experiment A sweep (saves raw + summary results to results/)
-uv run python scripts/02_run_experiment.py
+uv run python scripts/time_series/02_run_experiment.py
 
 # 3. Generate figures from saved results (writes to results/figures/)
-uv run python scripts/03_plot_results.py
+uv run python scripts/time_series/03_plot_results.py
 ```
 
 See [REPORT.md](./REPORT.md) for the executive summary, experimental findings, and mechanistic analysis.

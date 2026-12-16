@@ -10,7 +10,7 @@ shift-sensitivity breakdowns, quantization fidelity checks, and targeted mechani
 saved under results/.
 
 Run with:
-    uv run python scripts/02_run_experiment.py
+    uv run python scripts/time_series/02_run_experiment.py
 """
 
 import json
