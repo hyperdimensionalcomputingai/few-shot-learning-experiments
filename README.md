@@ -1,26 +1,39 @@
 # few-shot-learning-experiments
 
-Controlled empirical studies investigating **prior-rich few-shot learning** and **prototype refinement** in Hyperdimensional Computing (HDC).
+We are building better priors to help hyperdimensional computing (HDC) learners be sample-efficient, and building intuition on what makes HDC learning generalize better.
 
-Each benchmark lives in its own self-contained experiment directory (`src/`, `scripts/`, `tests/`, `results/`, and `REPORT.md`) managed via a `uv` workspace.
+This repository is our home for controlled, reproducible experiments that test how encoder prior structure, hypervector geometry, and prototype update rules govern few-shot learning across domains.
+
+## Repository layout
+
+Each benchmark lives in its own self-contained experiment package managed through a shared `uv` workspace:
+
+```text
+<experiment>_hdc/
+├── src/        # Encoders, data generators, storage, and prototype learners
+├── scripts/    # Smoke checks, full sweeps, and figure generation
+├── tests/      # Fast unit tests
+├── results/    # Saved Parquet/JSON measurements and figures
+└── REPORT.md   # Findings, mechanistic analysis, and reproduction steps
+```
 
 ## Experiments
 
-### `time_series_hdc/`
+### 1. Synthetic Time-Series HDC (`time_series_hdc/`)
 
-Controlled synthetic 1D sensor telemetry study comparing unstructured lookup, hand-designed temporal HDC, and frozen base-pretrained neural priors under naive additive bundling vs. OnlineHD error-driven prototype refinement.
+Controlled 1D sensor telemetry benchmark comparing unstructured random lookup, hand-designed temporal HDC, and frozen base-pretrained neural priors under naive additive bundling vs. OnlineHD error-driven prototype refinement.
 
-- **Stack:** PyTorch + TorchHD (`torch.float32`), Polars + PyArrow + LanceDB (`pa.float16()` at rest), Matplotlib, `uv` + Ruff (`line-length = 100`).
 - **Report:** [time_series_hdc/REPORT.md](./time_series_hdc/REPORT.md)
+- **Stack:** PyTorch + TorchHD (`torch.float32`), Polars + PyArrow + LanceDB (`pa.float16()` at rest), Matplotlib, `uv` + Ruff.
 
 ```bash
-# 1. Small end-to-end smoke check (encoding, LanceDB float16 round-trip, 1-seed preview)
+# 1-seed end-to-end smoke check
 uv run python time_series_hdc/scripts/01_smoke_check.py
 
-# 2. Full multi-seed Experiment A sweep (saves raw + summary results to time_series_hdc/results/)
+# Full 10-seed sweep (writes to time_series_hdc/results/)
 uv run python time_series_hdc/scripts/02_run_experiment.py
 
-# 3. Generate figures from saved results (writes to time_series_hdc/results/figures/)
+# Regenerate figures (writes to time_series_hdc/results/figures/)
 uv run python time_series_hdc/scripts/03_plot_results.py
 
 # Run unit tests
