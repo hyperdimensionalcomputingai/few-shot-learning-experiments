@@ -1,0 +1,30 @@
+[project]
+name = "time-series-hdc"
+version = "0.1.0"
+description = "Controlled synthetic time-series experiments comparing prior structure and prototype refinement in hyperdimensional computing."
+readme = "README.md"
+authors = [
+    { name = "prrao87", email = "prrao87@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "lancedb>=0.42.1",
+    "matplotlib>=3.11.2",
+    "polars>=2.2.0",
+    "pyarrow>=26.0.1",
+    "torch>=2.15.0",
+    "torch-hd>=5.8.4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.17.7",
+]
